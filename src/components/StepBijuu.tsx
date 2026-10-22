@@ -9,7 +9,7 @@ import type {
 } from '../types/ninja'
 import { rollBijuu, evaluateBijuuMasteryAndGift } from '../utils/engine/elementBijuuEngine'
 import { playClickSound, playRollTick, playBijuuRoar, playThunder, playFanfare } from '../utils/audio'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { ShieldAlert, ArrowRight, Dices } from 'lucide-react'
 import { BijuuWheelCard } from './bijuu/BijuuWheelCard'
 import { BIJUU_ANIM_ROSTER } from '../data/bijuu'
@@ -90,7 +90,7 @@ export const StepBijuu: React.FC<StepBijuuProps> = ({
             rolled.includes('Gyuki')
           ) {
             playThunder()
-            confetti({
+            launchConfetti({
               particleCount: 90,
               spread: 75,
               origin: { y: 0.6 },
@@ -98,7 +98,7 @@ export const StepBijuu: React.FC<StepBijuuProps> = ({
             })
           } else {
             playFanfare()
-            confetti({
+            launchConfetti({
               particleCount: 60,
               spread: 60,
               origin: { y: 0.6 },

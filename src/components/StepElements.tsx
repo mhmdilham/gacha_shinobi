@@ -3,7 +3,7 @@ import type { ClanInfo, ElementType, DetailModalItem } from '../types/ninja'
 import { rollElements } from '../utils/engine/elementBijuuEngine'
 import { ELEMENTS_LIST } from '../data/elements'
 import { playClickSound, playRollTick, playFanfare, playThunder } from '../utils/audio'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { Flame, Sparkles, ArrowRight, Dices } from 'lucide-react'
 import { ElementPaperCard } from './elements/ElementPaperCard'
 import { ElementResultGrid } from './elements/ElementResultGrid'
@@ -49,7 +49,7 @@ export const StepElements: React.FC<StepElementsProps> = ({
 
         if (rolled.length >= 3 || rolled.includes('Onmyoton (Yin-Yang)')) {
           playThunder()
-          confetti({
+          launchConfetti({
             particleCount: 80,
             spread: 70,
             origin: { y: 0.6 },
@@ -57,7 +57,7 @@ export const StepElements: React.FC<StepElementsProps> = ({
           })
         } else {
           playFanfare()
-          confetti({
+          launchConfetti({
             particleCount: 50,
             spread: 50,
             origin: { y: 0.6 },

@@ -9,7 +9,7 @@ import type {
 } from '../types/ninja'
 import { evaluateJutsusAndCombos, rollTacticalJutsus } from '../utils/engine/jutsuEngine'
 import { playClickSound, playRollTick, playThunder, playFanfare } from '../utils/audio'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { Scroll, Dices, Swords, ArrowRight, CheckCircle2 } from 'lucide-react'
 import { KekkeiGenkaiPills } from './modeJutsu/KekkeiGenkaiPills'
 import { SignatureJutsuGrid } from './modeJutsu/SignatureJutsuGrid'
@@ -102,7 +102,7 @@ export const StepJutsuArsenal: React.FC<StepJutsuArsenalProps> = ({
 
         if (hasKinjutsuOrSRank) {
           playThunder()
-          confetti({
+          launchConfetti({
             particleCount: 85,
             spread: 75,
             origin: { y: 0.6 },

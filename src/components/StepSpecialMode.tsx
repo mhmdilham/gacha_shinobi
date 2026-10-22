@@ -8,7 +8,7 @@ import type {
 } from '../types/ninja'
 import { rollSpecialMode } from '../utils/engine/elementBijuuEngine'
 import { playClickSound, playRollTick, playThunder, playFanfare } from '../utils/audio'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { Sparkles, ArrowRight, Dices } from 'lucide-react'
 import { SpecialModeCard } from './modeJutsu/SpecialModeCard'
 import { JutsuDetailModal } from './finalCard/JutsuDetailModal'
@@ -74,7 +74,7 @@ export const StepSpecialMode: React.FC<StepSpecialModeProps> = ({
 
         if (isGodlyMode) {
           playThunder()
-          confetti({
+          launchConfetti({
             particleCount: 85,
             spread: 75,
             origin: { y: 0.6 },

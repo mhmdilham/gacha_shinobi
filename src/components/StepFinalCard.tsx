@@ -1,8 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react'
 import type { ShinobiCharacter, JutsuInfo, DetailModalItem } from '../types/ninja'
 import { VILLAGES } from '../data/ninjaData'
-import { toPng } from 'html-to-image'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { playStamp, playFanfare, playClickSound } from '../utils/audio'
 
 // Modular Sub-components & Helpers
@@ -41,7 +40,7 @@ export const StepFinalCard: React.FC<StepFinalCardProps> = ({ character, onRerol
       // Fanfare & Confetti
       setTimeout(() => {
         playFanfare()
-        confetti({
+        launchConfetti({
           particleCount: 100,
           spread: 80,
           origin: { y: 0.5 },
@@ -53,12 +52,13 @@ export const StepFinalCard: React.FC<StepFinalCardProps> = ({ character, onRerol
     return () => clearTimeout(tStamp)
   }, [])
 
-  // Download card as PNG using html-to-image
+  // Download card as PNG using dynamic html-to-image
   const handleDownload = async () => {
     if (!cardRef.current) return
     try {
       setIsDownloading(true)
       playClickSound()
+      const { toPng } = await import('html-to-image')
       const dataUrl = await toPng(cardRef.current, {
         cacheBust: true,
         pixelRatio: 2.5,

@@ -3,7 +3,7 @@ import type { ClanInfo, DetailModalItem } from '../types/ninja'
 import { CLAN_POOL } from '../data/ninjaData'
 import { rollSingleClan, rollReincarnation } from '../utils/gachaEngine'
 import { playRollTick, playThunder, playClickSound } from '../utils/audio'
-import confetti from 'canvas-confetti'
+import { launchConfetti } from '../utils/confetti'
 import { Zap, Sparkles, ArrowRight, Dices, Info } from 'lucide-react'
 import { JutsuDetailModal } from './finalCard/JutsuDetailModal'
 import { getClanDetailFromClan } from './finalCard/cardMetaHelpers'
@@ -68,7 +68,7 @@ export const StepParentsRoll: React.FC<StepParentsRollProps> = ({ onComplete }) 
         if (isEpicOrMythic) {
           setHasTriggeredFlash(true)
           playThunder()
-          confetti({
+          launchConfetti({
             particleCount: 80,
             spread: 70,
             origin: { y: 0.6 },

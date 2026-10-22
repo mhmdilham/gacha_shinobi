@@ -1,15 +1,28 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { Navbar } from './components/Navbar'
-import { RulesModal } from './components/RulesModal'
 import { StepIdentity } from './components/StepIdentity'
-import { StepParentsRoll } from './components/StepParentsRoll'
-import { StepAwakening } from './components/StepAwakening'
-import { StepElements } from './components/StepElements'
-import { StepBijuu } from './components/StepBijuu'
-import { StepSpecialMode } from './components/StepSpecialMode'
-import { StepJutsuArsenal } from './components/StepJutsuArsenal'
-import { StepFinalCard } from './components/StepFinalCard'
 import { calculatePowerScore, runCompleteGacha, evaluateBijuuMasteryAndGift } from './utils/gachaEngine'
+
+// Lazy loaded modal & steps to minimize initial bundle size and optimize mobile performance (FCP / LCP / TBT)
+const RulesModal = lazy(() => import('./components/RulesModal').then((m) => ({ default: m.RulesModal })))
+const StepParentsRoll = lazy(() => import('./components/StepParentsRoll').then((m) => ({ default: m.StepParentsRoll })))
+const StepAwakening = lazy(() => import('./components/StepAwakening').then((m) => ({ default: m.StepAwakening })))
+const StepElements = lazy(() => import('./components/StepElements').then((m) => ({ default: m.StepElements })))
+const StepBijuu = lazy(() => import('./components/StepBijuu').then((m) => ({ default: m.StepBijuu })))
+const StepSpecialMode = lazy(() => import('./components/StepSpecialMode').then((m) => ({ default: m.StepSpecialMode })))
+const StepJutsuArsenal = lazy(() => import('./components/StepJutsuArsenal').then((m) => ({ default: m.StepJutsuArsenal })))
+const StepFinalCard = lazy(() => import('./components/StepFinalCard').then((m) => ({ default: m.StepFinalCard })))
+
+function StepLoadingFallback() {
+  return (
+    <div className="w-full max-w-2xl mx-auto p-12 text-center flex flex-col items-center justify-center animate-fade-in">
+      <div className="w-10 h-10 rounded-full border-2 border-red-500/30 border-t-red-500 animate-spin mb-3" />
+      <span className="text-xs uppercase tracking-widest font-bold text-slate-400 font-['Cinzel']">
+        Menyiapkan Gulungan Cakra...
+      </span>
+    </div>
+  )
+}
 import type {
   ShinobiCharacter,
   VillageId,
@@ -204,7 +217,11 @@ export default function App() {
       />
 
       {/* Probability Rules Modal */}
-      <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
+      {isRulesOpen && (
+        <Suspense fallback={null}>
+          <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
+        </Suspense>
+      )}
 
       {/* Main Container */}
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
@@ -262,72 +279,75 @@ export default function App() {
           </div>
         )}
 
-        {/* Step 1: Input Identitas */}
+        {/* Step 1: Input Identitas (Loaded synchronously for instant initial paint) */}
         {currentStep === 1 && <StepIdentity onStartGacha={handleStartIdentity} />}
 
-        {/* Step 2: Roll Orang Tua (ON-DEMAND ROLL) */}
-        {currentStep === 2 && (
-          <StepParentsRoll onComplete={handleParentsComplete} />
-        )}
+        {/* Dynamic Steps 2 to 8 */}
+        <Suspense fallback={<StepLoadingFallback />}>
+          {/* Step 2: Roll Orang Tua (ON-DEMAND ROLL) */}
+          {currentStep === 2 && (
+            <StepParentsRoll onComplete={handleParentsComplete} />
+          )}
 
-        {/* Step 3: Dojutsu & Awakening (ON-DEMAND ROLL) */}
-        {currentStep === 3 && fatherClan && motherClan && (
-          <StepAwakening
-            fatherClan={fatherClan}
-            motherClan={motherClan}
-            reincarnation={reincarnation}
-            onComplete={handleAwakeningComplete}
-          />
-        )}
+          {/* Step 3: Dojutsu & Awakening (ON-DEMAND ROLL) */}
+          {currentStep === 3 && fatherClan && motherClan && (
+            <StepAwakening
+              fatherClan={fatherClan}
+              motherClan={motherClan}
+              reincarnation={reincarnation}
+              onComplete={handleAwakeningComplete}
+            />
+          )}
 
-        {/* Step 4: Afinitas Elemen Dasar (ON-DEMAND ROLL) */}
-        {currentStep === 4 && fatherClan && motherClan && (
-          <StepElements
-            fatherClan={fatherClan}
-            motherClan={motherClan}
-            onComplete={handleElementsComplete}
-          />
-        )}
+          {/* Step 4: Afinitas Elemen Dasar (ON-DEMAND ROLL) */}
+          {currentStep === 4 && fatherClan && motherClan && (
+            <StepElements
+              fatherClan={fatherClan}
+              motherClan={motherClan}
+              onComplete={handleElementsComplete}
+            />
+          )}
 
-        {/* Step 5: Wadah Bijuu (ON-DEMAND ROLL) */}
-        {currentStep === 5 && fatherClan && motherClan && elements && dojutsu && (
-          <StepBijuu
-            fatherClan={fatherClan}
-            motherClan={motherClan}
-            elements={elements}
-            dojutsu={dojutsu}
-            reincarnation={reincarnation}
-            onComplete={handleBijuuComplete}
-          />
-        )}
+          {/* Step 5: Wadah Bijuu (ON-DEMAND ROLL) */}
+          {currentStep === 5 && fatherClan && motherClan && elements && dojutsu && (
+            <StepBijuu
+              fatherClan={fatherClan}
+              motherClan={motherClan}
+              elements={elements}
+              dojutsu={dojutsu}
+              reincarnation={reincarnation}
+              onComplete={handleBijuuComplete}
+            />
+          )}
 
-        {/* Step 6: Mode Transformasi Khusus (ON-DEMAND ROLL) */}
-        {currentStep === 6 && elements && dojutsu && (
-          <StepSpecialMode
-            elements={elements}
-            dojutsu={dojutsu}
-            bijuu={bijuu || undefined}
-            reincarnation={reincarnation}
-            onComplete={handleModeComplete}
-          />
-        )}
+          {/* Step 6: Mode Transformasi Khusus (ON-DEMAND ROLL) */}
+          {currentStep === 6 && elements && dojutsu && (
+            <StepSpecialMode
+              elements={elements}
+              dojutsu={dojutsu}
+              bijuu={bijuu || undefined}
+              reincarnation={reincarnation}
+              onComplete={handleModeComplete}
+            />
+          )}
 
-        {/* Step 7: Arsenal Jutsu (ON-DEMAND ROLL) */}
-        {currentStep === 7 && fatherClan && motherClan && elements && dojutsu && specialMode && (
-          <StepJutsuArsenal
-            fatherClan={fatherClan}
-            motherClan={motherClan}
-            elements={elements}
-            dojutsu={dojutsu}
-            bijuu={bijuu || undefined}
-            onComplete={handleJutsuComplete}
-          />
-        )}
+          {/* Step 7: Arsenal Jutsu (ON-DEMAND ROLL) */}
+          {currentStep === 7 && fatherClan && motherClan && elements && dojutsu && specialMode && (
+            <StepJutsuArsenal
+              fatherClan={fatherClan}
+              motherClan={motherClan}
+              elements={elements}
+              dojutsu={dojutsu}
+              bijuu={bijuu || undefined}
+              onComplete={handleJutsuComplete}
+            />
+          )}
 
-        {/* Step 8: Grand Shinobi Card */}
-        {currentStep === 8 && character && (
-          <StepFinalCard character={character} onReroll={handleReset} />
-        )}
+          {/* Step 8: Grand Shinobi Card */}
+          {currentStep === 8 && character && (
+            <StepFinalCard character={character} onReroll={handleReset} />
+          )}
+        </Suspense>
       </main>
 
       {/* Footer */}
