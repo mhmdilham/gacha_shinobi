@@ -59,23 +59,25 @@ export const StepIdentity: React.FC<StepIdentityProps> = ({ onStartGacha }) => {
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Name Input */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+          <label htmlFor="ninja-name" className="block text-xs font-bold uppercase tracking-wider text-slate-300">
             Nama Ninja Kamu
           </label>
           <div className="flex gap-2">
             <input
+              id="ninja-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Contoh: Ryuto, Kaito, Hinata..."
               maxLength={24}
-              className="flex-1 px-4 py-3 bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all font-medium text-sm"
+              className="flex-1 min-h-[44px] px-4 py-3 bg-slate-950 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all font-medium text-sm"
             />
             <button
               type="button"
               onClick={handleRandomName}
               title="Pilih Nama Acak"
-              className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition-all flex items-center gap-1.5 text-xs font-semibold"
+              aria-label="Pilih nama ninja acak"
+              className="min-h-[44px] px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 transition-all flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer"
             >
               <Dices className="w-4 h-4 text-amber-400" />
               <span>Acak</span>
@@ -85,21 +87,24 @@ export const StepIdentity: React.FC<StepIdentityProps> = ({ onStartGacha }) => {
 
         {/* Village Picker */}
         <div className="space-y-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-300">
+          <label id="village-select-label" className="block text-xs font-bold uppercase tracking-wider text-slate-300">
             Pilih Desa Asal (Kakure Sato)
           </label>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" role="radiogroup" aria-labelledby="village-select-label">
             {VILLAGES.map((v) => {
               const isSelected = selectedVillage === v.id
               return (
                 <button
                   key={v.id}
                   type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  aria-label={`${v.name} - ${v.desc}`}
                   onClick={() => {
                     playClickSound()
                     setSelectedVillage(v.id)
                   }}
-                  className={`p-3.5 rounded-2xl text-left border transition-all relative overflow-hidden flex flex-col justify-between ${
+                  className={`p-3.5 rounded-2xl text-left border transition-all relative overflow-hidden flex flex-col justify-between cursor-pointer min-h-[110px] ${
                     isSelected
                       ? 'border-amber-500/80 bg-gradient-to-b from-slate-800 to-slate-900 shadow-lg shadow-amber-950/20 ring-1 ring-amber-500/50'
                       : 'border-slate-800/90 bg-slate-950/60 hover:bg-slate-900/60 hover:border-slate-700'

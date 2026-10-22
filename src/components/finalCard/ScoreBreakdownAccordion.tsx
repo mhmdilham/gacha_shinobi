@@ -17,7 +17,9 @@ export const ScoreBreakdownAccordion: React.FC<ScoreBreakdownAccordionProps> = (
           playClickSound()
           setShowBreakdown(!showBreakdown)
         }}
-        className="w-full px-6 py-3.5 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/50 transition-colors"
+        aria-expanded={showBreakdown}
+        aria-controls="score-breakdown-details"
+        className="w-full px-6 py-3.5 flex items-center justify-between text-left text-xs font-bold uppercase tracking-wider text-slate-300 hover:bg-slate-800/50 transition-colors cursor-pointer min-h-[44px]"
       >
         <span className="flex items-center gap-2">
           <Award className="w-4 h-4 text-amber-400" />
@@ -27,7 +29,7 @@ export const ScoreBreakdownAccordion: React.FC<ScoreBreakdownAccordionProps> = (
       </button>
 
       {showBreakdown && (
-        <div className="p-6 pt-2 border-t border-slate-800/80 text-xs space-y-2 bg-slate-950/60">
+        <div id="score-breakdown-details" className="p-6 pt-2 border-t border-slate-800/80 text-xs space-y-2 bg-slate-950/60">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
               <span className="text-slate-400 block text-[10px]">Rata-rata Klan:</span>

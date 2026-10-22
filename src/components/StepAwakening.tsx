@@ -185,8 +185,25 @@ export const StepAwakening: React.FC<StepAwakeningProps> = ({
             })
           )
         }}
+        onKeyDown={hasDrawn ? (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            if (!dojutsuResult) return
+            playClickSound()
+            setInspectedDojutsu(
+              getDojutsuDetailFromInfo({
+                dojutsu: dojutsuResult.dojutsu,
+                hyugaBranch: dojutsuResult.hyugaBranch,
+                isTransplantedDojutsu: dojutsuResult.isTransplantedDojutsu,
+                dojutsuNote: dojutsuResult.dojutsuNote,
+                reincarnation
+              })
+            )
+          }
+        } : undefined}
         role={hasDrawn ? 'button' : undefined}
         tabIndex={hasDrawn ? 0 : undefined}
+        aria-label={hasDrawn && dojutsuResult ? `Lihat detail dojutsu: ${dojutsuResult.dojutsu}` : undefined}
         title={hasDrawn ? 'Klik untuk melihat analisis & kemampuan Dojutsu' : undefined}
         className={`my-6 p-6 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center text-center shadow-inner transition-all ${
           hasDrawn

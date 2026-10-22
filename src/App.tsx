@@ -236,7 +236,8 @@ export default function App() {
               {currentStep < 8 && (
                 <button
                   onClick={handleSkipToFinal}
-                  className="inline-flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300 font-semibold transition-colors"
+                  aria-label="Langsung ke Hasil Kartu Akhir"
+                  className="inline-flex items-center gap-1 text-xs text-amber-400 hover:text-amber-300 font-semibold transition-colors min-h-[44px] px-2 py-1 cursor-pointer"
                 >
                   <FastForward className="w-3.5 h-3.5" />
                   <span>Langsung ke Hasil</span>

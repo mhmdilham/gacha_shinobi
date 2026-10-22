@@ -140,8 +140,17 @@ export const StepParentsRoll: React.FC<StepParentsRollProps> = ({ onComplete }) 
               playClickSound()
               setInspectedClan(getClanDetailFromClan(fatherDisplay, 'father', motherDisplay))
             }}
+            onKeyDown={hasDrawn ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                if (!fatherDisplay) return
+                playClickSound()
+                setInspectedClan(getClanDetailFromClan(fatherDisplay, 'father', motherDisplay))
+              }
+            } : undefined}
             role={hasDrawn ? 'button' : undefined}
             tabIndex={hasDrawn ? 0 : undefined}
+            aria-label={hasDrawn && fatherDisplay ? `Lihat detail klan ayah: ${fatherDisplay.name}` : undefined}
             title={hasDrawn ? 'Klik untuk melihat detail & sejarah Klan Ayah' : undefined}
             className={`w-full p-5 rounded-xl border transition-all duration-200 flex flex-col items-center justify-between min-h-[175px] h-[175px] shrink-0 ${
               !hasDrawn && !isSpinning
@@ -214,8 +223,17 @@ export const StepParentsRoll: React.FC<StepParentsRollProps> = ({ onComplete }) 
               playClickSound()
               setInspectedClan(getClanDetailFromClan(motherDisplay, 'mother', fatherDisplay))
             }}
+            onKeyDown={hasDrawn ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                if (!motherDisplay) return
+                playClickSound()
+                setInspectedClan(getClanDetailFromClan(motherDisplay, 'mother', fatherDisplay))
+              }
+            } : undefined}
             role={hasDrawn ? 'button' : undefined}
             tabIndex={hasDrawn ? 0 : undefined}
+            aria-label={hasDrawn && motherDisplay ? `Lihat detail klan ibu: ${motherDisplay.name}` : undefined}
             title={hasDrawn ? 'Klik untuk melihat detail & sejarah Klan Ibu' : undefined}
             className={`w-full p-5 rounded-xl border transition-all duration-200 flex flex-col items-center justify-between min-h-[175px] h-[175px] shrink-0 ${
               !hasDrawn && !isSpinning

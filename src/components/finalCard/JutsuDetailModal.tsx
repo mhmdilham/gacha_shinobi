@@ -38,7 +38,12 @@ export const JutsuDetailModal: React.FC<JutsuDetailModalProps> = ({ jutsu, item,
     (data.tier === 'Kinjutsu' ? '💀 JURUS TERLARANG' : `JUTSU ${data.tier?.toUpperCase() || 'INFO'}`)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="jutsu-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in"
+    >
       <div className="relative w-full max-w-lg bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 shadow-2xl text-slate-200">
         {/* Modal Header */}
         <div className="flex items-start justify-between pb-3 border-b border-slate-800">
@@ -55,7 +60,7 @@ export const JutsuDetailModal: React.FC<JutsuDetailModalProps> = ({ jutsu, item,
                 +{data.pts.toLocaleString()} Power PTS
               </span>
             </div>
-            <h3 className="text-xl font-black font-['Cinzel'] text-slate-100 mt-1 flex items-center gap-2">
+            <h3 id="jutsu-modal-title" className="text-xl font-black font-['Cinzel'] text-slate-100 mt-1 flex items-center gap-2">
               {'icon' in data && data.icon && <span className="text-2xl">{data.icon}</span>}
               <span>{data.name}</span>
             </h3>
@@ -65,7 +70,8 @@ export const JutsuDetailModal: React.FC<JutsuDetailModalProps> = ({ jutsu, item,
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            aria-label="Tutup detail modal"
+            className="min-h-[44px] min-w-[44px] p-2 flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

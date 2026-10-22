@@ -50,7 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRules, onReset, canReset }
               handleToggleSound()
             }}
             title={muted ? 'Aktifkan Suara' : 'Matikan Suara'}
-            className="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-800 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white transition-all flex items-center gap-1.5 text-xs font-semibold"
+            aria-label={muted ? 'Aktifkan Suara' : 'Matikan Suara'}
+            className="min-h-[44px] min-w-[44px] p-2 sm:px-3 sm:py-1.5 rounded-lg border border-slate-800 bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer"
           >
             {muted ? <VolumeX className="w-4 h-4 text-red-400" /> : <Volume2 className="w-4 h-4 text-emerald-400" />}
             <span className="hidden md:inline">{muted ? 'Muted' : 'Sound ON'}</span>
@@ -61,7 +62,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRules, onReset, canReset }
               playClickSound()
               onOpenRules()
             }}
-            className="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-amber-600/40 bg-amber-950/40 hover:bg-amber-900/50 text-amber-300 transition-all flex items-center gap-1.5 text-xs font-semibold"
+            title="Buka Pohon Peluang (Rates)"
+            aria-label="Buka Pohon Peluang Rules"
+            className="min-h-[44px] p-2 sm:px-3 sm:py-1.5 rounded-lg border border-amber-600/40 bg-amber-950/40 hover:bg-amber-900/50 text-amber-300 transition-all flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer"
           >
             <BookOpen className="w-4 h-4 text-amber-400" />
             <span className="hidden sm:inline">Pohon Peluang (Rates)</span>
@@ -73,7 +76,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRules, onReset, canReset }
                 playClickSound()
                 onReset()
               }}
-              className="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-rose-900/50 bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 transition-all flex items-center gap-1.5 text-xs font-semibold"
+              title="Reset Karakter"
+              aria-label="Reset Karakter"
+              className="min-h-[44px] p-2 sm:px-3 sm:py-1.5 rounded-lg border border-rose-900/50 bg-rose-950/40 hover:bg-rose-900/50 text-rose-300 transition-all flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer"
             >
               <RotateCcw className="w-4 h-4 text-rose-400" />
               <span className="hidden sm:inline">Reset</span>
